@@ -1,0 +1,367 @@
+[
+  {
+    "text": "문의 이메일은 user@example.com입니다.",
+    "answers": [
+      {"type": "email", "raw": "user@example.com", "normalized": "user@example.com"}
+    ]
+  },
+  {
+    "text": "서명한 계약서를 min.ji@example.org로 보내 주세요.",
+    "answers": [
+      {"type": "email", "raw": "min.ji@example.org", "normalized": "min.ji@example.org"}
+    ]
+  },
+  {
+    "text": "수신 주소를 <order+book@example.com>으로 변경했습니다.",
+    "answers": [
+      {"type": "email", "raw": "order+book@example.com", "normalized": "order+book@example.com"}
+    ]
+  },
+  {
+    "text": "해외 지사 담당자(user.name@sub.example.co.kr)에게도 공유해 주세요.",
+    "answers": [
+      {"type": "email", "raw": "user.name@sub.example.co.kr", "normalized": "user.name@sub.example.co.kr"}
+    ]
+  },
+  {
+    "text": "영수증 발급을 원하시면 receipt_2@example.net으로 신청하세요.",
+    "answers": [
+      {"type": "email", "raw": "receipt_2@example.net", "normalized": "receipt_2@example.net"}
+    ]
+  },
+  {
+    "text": "초대장이 도착하지 않는 주소는 guest-7@example.org.",
+    "answers": [
+      {"type": "email", "raw": "guest-7@example.org", "normalized": "guest-7@example.org"}
+    ]
+  },
+  {
+    "text": "배송 문의는 delivery@example.com, 교환 문의는 return@example.com으로 부탁드립니다.",
+    "answers": [
+      {"type": "email", "raw": "delivery@example.com", "normalized": "delivery@example.com"},
+      {"type": "email", "raw": "return@example.com", "normalized": "return@example.com"}
+    ]
+  },
+  {
+    "text": "담당자 주소가 ‘Team.A@example.net’이 맞나요?",
+    "answers": [
+      {"type": "email", "raw": "Team.A@example.net", "normalized": "Team.A@example.net"}
+    ]
+  },
+  {
+    "text": "예약 확인 메일은 booking+seoul@mail.example.org에서 발송됩니다.",
+    "answers": [
+      {"type": "email", "raw": "booking+seoul@mail.example.org", "normalized": "booking+seoul@mail.example.org"}
+    ]
+  },
+  {
+    "text": "help@support.example.com에 오류 화면을 첨부해 보냈습니다.",
+    "answers": [
+      {"type": "email", "raw": "help@support.example.com", "normalized": "help@support.example.com"}
+    ]
+  },
+  {
+    "text": "방문 전에 010-1234-5678로 연락해 주세요.",
+    "answers": [
+      {"type": "phone", "raw": "010-1234-5678", "normalized": "010-1234-5678"}
+    ]
+  },
+  {
+    "text": "서울 사무실 대표 번호는 02-123-4567입니다.",
+    "answers": [
+      {"type": "phone", "raw": "02-123-4567", "normalized": "02-123-4567"}
+    ]
+  },
+  {
+    "text": "경기 지점(031-1234-5678)에서 부품을 수령할 수 있습니다.",
+    "answers": [
+      {"type": "phone", "raw": "031-1234-5678", "normalized": "031-1234-5678"}
+    ]
+  },
+  {
+    "text": "예약 변경 문자는 010 1234 5678로 보내세요.",
+    "answers": [
+      {"type": "phone", "raw": "010 1234 5678", "normalized": "010-1234-5678"}
+    ]
+  },
+  {
+    "text": "전시관 안내 전화는 02 3456 7890입니다.",
+    "answers": [
+      {"type": "phone", "raw": "02 3456 7890", "normalized": "02-3456-7890"}
+    ]
+  },
+  {
+    "text": "부산 매장에 문의하려면 051-234-5678을 누르세요.",
+    "answers": [
+      {"type": "phone", "raw": "051-234-5678", "normalized": "051-234-5678"}
+    ]
+  },
+  {
+    "text": "평일에는 02-345-6789, 주말에는 010 2345 6789로 전화해 주세요.",
+    "answers": [
+      {"type": "phone", "raw": "02-345-6789", "normalized": "02-345-6789"},
+      {"type": "phone", "raw": "010 2345 6789", "normalized": "010-2345-6789"}
+    ]
+  },
+  {
+    "text": "반품 신청서에 적힌 팩스 번호는 032 456 7890입니다.",
+    "answers": [
+      {"type": "phone", "raw": "032 456 7890", "normalized": "032-456-7890"}
+    ]
+  },
+  {
+    "text": "010-3456-7890에서 온 문자를 받으셨나요?",
+    "answers": [
+      {"type": "phone", "raw": "010-3456-7890", "normalized": "010-3456-7890"}
+    ]
+  },
+  {
+    "text": "분실물 센터의 새 전화번호는 02-4567-8901입니다.",
+    "answers": [
+      {"type": "phone", "raw": "02-4567-8901", "normalized": "02-4567-8901"}
+    ]
+  },
+  {
+    "text": "첫 수업은 2024년 1월 15일에 열립니다.",
+    "answers": [
+      {"type": "date", "raw": "2024년 1월 15일", "normalized": "2024-01-15"}
+    ]
+  },
+  {
+    "text": "신청서의 접수일은 2024/01/15입니다.",
+    "answers": [
+      {"type": "date", "raw": "2024/01/15", "normalized": "2024-01-15"}
+    ]
+  },
+  {
+    "text": "2024-01-15 이후 주문부터 새 요금이 적용됩니다.",
+    "answers": [
+      {"type": "date", "raw": "2024-01-15", "normalized": "2024-01-15"}
+    ]
+  },
+  {
+    "text": "윤년 기념행사(2024년 2월 29일)에 초대합니다.",
+    "answers": [
+      {"type": "date", "raw": "2024년 2월 29일", "normalized": "2024-02-29"}
+    ]
+  },
+  {
+    "text": "신청 마감일을 2025년 3월 7일로 연장했습니다.",
+    "answers": [
+      {"type": "date", "raw": "2025년 3월 7일", "normalized": "2025-03-07"}
+    ]
+  },
+  {
+    "text": "보증서에 표시된 만료일은 2026/12/31.",
+    "answers": [
+      {"type": "date", "raw": "2026/12/31", "normalized": "2026-12-31"}
+    ]
+  },
+  {
+    "text": "대여 기간은 2025-04-28부터 2025/05/02까지입니다.",
+    "answers": [
+      {"type": "date", "raw": "2025-04-28", "normalized": "2025-04-28"},
+      {"type": "date", "raw": "2025/05/02", "normalized": "2025-05-02"}
+    ]
+  },
+  {
+    "text": "출발일을 2026-08-09로 바꿀 수 있을까요?",
+    "answers": [
+      {"type": "date", "raw": "2026-08-09", "normalized": "2026-08-09"}
+    ]
+  },
+  {
+    "text": "2025년 11월 3일 오전에 현장 점검이 있습니다.",
+    "answers": [
+      {"type": "date", "raw": "2025년 11월 3일", "normalized": "2025-11-03"}
+    ]
+  },
+  {
+    "text": "결제일[2026/06/01]을 확인해 주세요.",
+    "answers": [
+      {"type": "date", "raw": "2026/06/01", "normalized": "2026-06-01"}
+    ]
+  },
+  {
+    "text": "참가비는 10,000원입니다.",
+    "answers": [
+      {"type": "amount", "raw": "10,000원", "normalized": 10000}
+    ]
+  },
+  {
+    "text": "전세 보증금으로 1억 2천만원을 납부했습니다.",
+    "answers": [
+      {"type": "amount", "raw": "1억 2천만원", "normalized": 120000000}
+    ]
+  },
+  {
+    "text": "해외 결제 한도는 $100입니다.",
+    "answers": [
+      {"type": "amount", "raw": "$100", "normalized": 100}
+    ]
+  },
+  {
+    "text": "포장 비용 500원을 추가로 받습니다.",
+    "answers": [
+      {"type": "amount", "raw": "500원", "normalized": 500}
+    ]
+  },
+  {
+    "text": "장비 대여료(1,250,000원)를 입금해 주세요.",
+    "answers": [
+      {"type": "amount", "raw": "1,250,000원", "normalized": 1250000}
+    ]
+  },
+  {
+    "text": "수리비가 3만원을 넘으면 먼저 알려 주세요.",
+    "answers": [
+      {"type": "amount", "raw": "3만원", "normalized": 30000}
+    ]
+  },
+  {
+    "text": "상품 가격은 25,000원이고 배송비는 3000원입니다.",
+    "answers": [
+      {"type": "amount", "raw": "25,000원", "normalized": 25000},
+      {"type": "amount", "raw": "3000원", "normalized": 3000}
+    ]
+  },
+  {
+    "text": "월 구독료 $12가 두 번 청구됐어요.",
+    "answers": [
+      {"type": "amount", "raw": "$12", "normalized": 12}
+    ]
+  },
+  {
+    "text": "올해 공사 예산은 2억 5천만원으로 확정됐습니다.",
+    "answers": [
+      {"type": "amount", "raw": "2억 5천만원", "normalized": 250000000}
+    ]
+  },
+  {
+    "text": "잔액이 0원이라 결제가 취소됐습니다.",
+    "answers": [
+      {"type": "amount", "raw": "0원", "normalized": 0}
+    ]
+  },
+  {
+    "text": "회사 홈페이지 주소는 http://example.com입니다.",
+    "answers": [
+      {"type": "url", "raw": "http://example.com", "normalized": "http://example.com"}
+    ]
+  },
+  {
+    "text": "사용법은 <https://example.com/path>에서 확인하세요.",
+    "answers": [
+      {"type": "url", "raw": "https://example.com/path", "normalized": "https://example.com/path"}
+    ]
+  },
+  {
+    "text": "검색 결과 링크는 https://www.example.com/path?q=1입니다.",
+    "answers": [
+      {"type": "url", "raw": "https://www.example.com/path?q=1", "normalized": "https://www.example.com/path?q=1"}
+    ]
+  },
+  {
+    "text": "신청 페이지(https://apply.example.org/form)를 열어 주세요.",
+    "answers": [
+      {"type": "url", "raw": "https://apply.example.org/form", "normalized": "https://apply.example.org/form"}
+    ]
+  },
+  {
+    "text": "설명서 다운로드 주소는 https://example.net/files/guide.pdf.",
+    "answers": [
+      {"type": "url", "raw": "https://example.net/files/guide.pdf", "normalized": "https://example.net/files/guide.pdf"}
+    ]
+  },
+  {
+    "text": "기존 공지사항은 http://news.example.com/archive/에 남아 있습니다.",
+    "answers": [
+      {"type": "url", "raw": "http://news.example.com/archive/", "normalized": "http://news.example.com/archive/"}
+    ]
+  },
+  {
+    "text": "예약은 https://example.org/book, 취소는 https://example.org/cancel에서 가능합니다.",
+    "answers": [
+      {"type": "url", "raw": "https://example.org/book", "normalized": "https://example.org/book"},
+      {"type": "url", "raw": "https://example.org/cancel", "normalized": "https://example.org/cancel"}
+    ]
+  },
+  {
+    "text": "목록에서 <https://example.com/search?q=book&page=2>를 선택했습니다.",
+    "answers": [
+      {"type": "url", "raw": "https://example.com/search?q=book&page=2", "normalized": "https://example.com/search?q=book&page=2"}
+    ]
+  },
+  {
+    "text": "https://help.example.net/faq#refund에 환불 조건이 나와 있습니다.",
+    "answers": [
+      {"type": "url", "raw": "https://help.example.net/faq#refund", "normalized": "https://help.example.net/faq#refund"}
+    ]
+  },
+  {
+    "text": "로그인 주소가 ‘https://example.com/login’이 맞나요?",
+    "answers": [
+      {"type": "url", "raw": "https://example.com/login", "normalized": "https://example.com/login"}
+    ]
+  },
+  {
+    "text": "담당자 이메일은 o'neil@example.org입니다.",
+    "answers": [
+      {"type": "email", "raw": "o'neil@example.org", "normalized": "o'neil@example.org"}
+    ]
+  },
+  {
+    "text": "01012345678로 배송 알림을 보내 주세요.",
+    "answers": [
+      {"type": "phone", "raw": "01012345678", "normalized": "010-1234-5678"}
+    ]
+  },
+  {
+    "text": "포장지에 적힌 부품 번호는 02-345-6789입니다.",
+    "answers": []
+  },
+  {
+    "text": "계약 만료일이 2026.03.31로 표시됩니다.",
+    "answers": [
+      {"type": "date", "raw": "2026.03.31", "normalized": "2026-03-31"}
+    ]
+  },
+  {
+    "text": "반품 배송비로 1만 5000원을 냈습니다.",
+    "answers": [
+      {"type": "amount", "raw": "1만 5000원", "normalized": 15000}
+    ]
+  },
+  {
+    "text": "행사 안내는 <https://example.org/공지>를 참고하세요.",
+    "answers": [
+      {"type": "url", "raw": "https://example.org/공지", "normalized": "https://example.org/공지"}
+    ]
+  },
+  {
+    "text": "2026년 4월 2일까지 help@example.net으로 30,000원 영수증을 보내 주세요.",
+    "answers": [
+      {"type": "date", "raw": "2026년 4월 2일", "normalized": "2026-04-02"},
+      {"type": "email", "raw": "help@example.net", "normalized": "help@example.net"},
+      {"type": "amount", "raw": "30,000원", "normalized": 30000}
+    ]
+  },
+  {
+    "text": "신청은 https://example.org/register 에서, 문의는 02 456 7890으로 받습니다.",
+    "answers": [
+      {"type": "url", "raw": "https://example.org/register", "normalized": "https://example.org/register"},
+      {"type": "phone", "raw": "02 456 7890", "normalized": "02-456-7890"}
+    ]
+  },
+  {
+    "text": "입장료 10,000원과 대여료 1만원을 각각 결제했습니다.",
+    "answers": [
+      {"type": "amount", "raw": "10,000원", "normalized": 10000},
+      {"type": "amount", "raw": "1만원", "normalized": 10000}
+    ]
+  },
+  {
+    "text": "주문한 책 3권 중 2권만 도착했습니다.",
+    "answers": []
+  }
+]
