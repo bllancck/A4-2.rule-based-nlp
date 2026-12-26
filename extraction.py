@@ -3,17 +3,23 @@
 import re
 
 
+# 이메일 아이디에는 점, 밑줄, +, -를 허용한다. 영문 도메인 뒤의 한글은 제외한다.
+EMAIL_PATTERN = re.compile(
+    r"(?P<private>[a-zA-Z0-9_+-]+(?:\.[a-zA-Z0-9_+-]+)*)@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}"
+)
+# 국내 전화번호의 두 구분자는 같은 하이픈 또는 공백이어야 한다.
+# 마스킹할 중간 3~4자리만 private으로 구분하고 긴 숫자의 일부는 제외한다.
+PHONE_PATTERN = re.compile(
+    r"(?<!\d)(?:02|0[1-9]\d)([- ])(?P<private>\d{3,4})\1\d{4}(?!\d)"
+)
+
+
 def extract_emails(text: str) -> list[str]:
-    # 아이디에는 점, 밑줄, +, -를 허용하고 도메인은 영문으로 끝내 뒤의 한글을 제외한다.
-    pattern = r"[a-zA-Z0-9_+-]+(?:\.[a-zA-Z0-9_+-]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}"
-    return re.findall(pattern, text)
+    return [match.group() for match in EMAIL_PATTERN.finditer(text)]
 
 
 def extract_phones(text: str) -> list[str]:
-    # 02 또는 0으로 시작하는 세 자리 번호 뒤에 중간 3~4자리와 끝 4자리를 찾는다.
-    # 두 구분자는 같은 하이픈 또는 공백이어야 하며 긴 숫자의 일부는 제외한다.
-    pattern = r"(?<!\d)(?:02|0[1-9]\d)([- ])\d{3,4}\1\d{4}(?!\d)"
-    return [match.group().replace(" ", "-") for match in re.finditer(pattern, text)]
+    return [match.group().replace(" ", "-") for match in PHONE_PATTERN.finditer(text)]
 
 
 def extract_dates(text: str) -> list[str]:
