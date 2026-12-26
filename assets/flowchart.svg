@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title">
+  <title id="title">한국어 텍스트 정보 추출과 감성 분석의 전체 흐름</title>
+  <style>
+    text { font: 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif; text-anchor: middle; fill: #203450 }
+    .heading { font-weight: 600 }
+    .caption { font-size: 16px; fill: #485e79 }
+    .link { fill: none; stroke: #788ba4; stroke-width: 1.8; marker-end: url(#arrow) }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#788ba4"/>
+    </marker>
+  </defs>
+  <rect width="960" height="390" rx="12" fill="#fff"/>
+  <g class="link">
+    <path d="M480 54V68H214V82"/>
+    <path d="M480 68H692V82"/>
+    <path d="M214 126V140H112V154"/>
+    <path d="M214 140H316V154"/>
+    <path d="M692 126V140H588V154"/>
+    <path d="M692 140H826V154"/>
+    <path d="M316 198V220"/>
+    <path d="M588 198V209H496V220"/>
+    <path d="M588 209H680V220"/>
+    <path d="M316 284V311H416V330"/>
+    <path d="M496 284V330"/>
+    <path d="M680 284V311H576V330"/>
+  </g>
+  <g fill="#edf4ff" stroke="#80a9e6">
+    <rect x="24" y="155" width="176" height="43" rx="8"/>
+    <rect x="228" y="155" width="176" height="43" rx="8"/>
+    <rect x="232" y="221" width="168" height="63" rx="8"/>
+    <rect x="102" y="83" width="224" height="43" rx="8" fill="#d9e9ff"/>
+  </g>
+  <g fill="#edfaf6" stroke="#70b8a8">
+    <rect x="494" y="155" width="188" height="43" rx="8"/>
+    <rect x="718" y="155" width="216" height="43" rx="8"/>
+    <rect x="412" y="221" width="168" height="63" rx="8"/>
+    <rect x="592" y="221" width="176" height="63" rx="8"/>
+    <rect x="572" y="83" width="240" height="43" rx="8" fill="#d3f3ea"/>
+  </g>
+  <g fill="#ecf0f7" stroke="#91a3bc">
+    <rect x="380" y="12" width="200" height="42" rx="21"/>
+    <rect x="384" y="331" width="224" height="44" rx="22"/>
+  </g>
+  <text class="heading" x="480" y="39">한국어 텍스트</text>
+  <text class="heading" x="214" y="111">정규표현식</text>
+  <text class="heading" x="692" y="111">감성 사전과 규칙</text>
+  <text x="112" y="183">개인정보 마스킹</text>
+  <text x="316" y="183">정보 추출·정규화</text>
+  <text x="588" y="183">문장 감성 분석</text>
+  <text x="826" y="183">대상별 감성 분석</text>
+  <text x="316" y="248">정밀도·재현율</text>
+  <text x="496" y="248">규칙 적용 전후</text>
+  <text x="680" y="248">TF-IDF와 비교</text>
+  <text class="caption" x="316" y="271">예문 60개</text>
+  <text class="caption" x="496" y="271">리뷰 1,000건</text>
+  <text class="caption" x="680" y="271">별도 리뷰 10~1,000건</text>
+  <text class="heading" x="496" y="359">성공·실패 분석</text>
+</svg>

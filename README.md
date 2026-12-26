@@ -9,24 +9,7 @@
 
 ## 전체 흐름
 
-```mermaid
-flowchart TD
-    text(["한국어 텍스트"]) --> pattern["정규표현식"]
-    text --> lexicon["감성 사전과 규칙"]
-
-    pattern --> mask["개인정보 마스킹"]
-    pattern --> extract["정보 추출·정규화"]
-    lexicon --> sentence["문장 감성 분석"]
-    lexicon --> aspect["대상별 감성 분석"]
-
-    extract --> precision["예문 60개<br/>정밀도·재현율"]
-    sentence --> rules["리뷰 1,000건<br/>규칙 적용 전후"]
-    sentence --> compare["별도 리뷰<br/>10~1,000건<br/>TF-IDF와 비교"]
-
-    precision --> analysis["성공·실패 분석"]
-    rules --> analysis
-    compare --> analysis
-```
+![한국어 텍스트에서 정규표현식으로 정보를 추출하고 개인정보를 가립니다. 감성 사전과 규칙으로 문장과 대상별 감성을 분석하고, 추출 성능과 규칙 적용 효과, TF-IDF 비교 결과를 평가합니다.](./assets/flowchart.svg)
 
 ## 프로젝트 구조
 
