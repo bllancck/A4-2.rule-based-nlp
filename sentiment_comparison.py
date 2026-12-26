@@ -40,13 +40,14 @@ if __name__ == "__main__":
     check_split(train, test)
     rule_accuracy, rule_f1, _ = evaluate_sentiment(test, load_lexicon(), use_rules=True)
 
-    print(f"감성 분석 비교 (평가 {len(test)}건, 긍정 기준 F1)")
-    print("학습 수\t규칙 정확도\t규칙 F1\tTF-IDF 정확도\tTF-IDF F1")
-    for size in (10, 100, 1000):
+    print(f"감성 분석 비교 (공통 평가 리뷰 {len(test):,}건, 긍정 기준 F1)")
+    print(f"규칙 기반 (고정)  정확도 {rule_accuracy:.2%}  F1 {rule_f1:.2%}")
+    print("TF-IDF 학습 리뷰 수\t정확도\tF1")
+    for size in (10, 50, 100, 500, 1000):
         # 파일에 부정과 긍정을 번갈아 배치해 작은 묶음이 큰 묶음에 포함된다.
         sample = train[:size]
         counts = Counter(row["label"] for row in sample)
         if counts != {"0": size // 2, "1": size // 2}:
             raise ValueError(f"학습 리뷰 {size}건의 긍정·부정 구성을 확인하세요.")
         accuracy, f1 = evaluate_tfidf(sample, test)
-        print(f"{size}\t{rule_accuracy:.2%}\t\t{rule_f1:.2%}\t{accuracy:.2%}\t\t{f1:.2%}")
+        print(f"{size:>18,}\t{accuracy:.2%}\t{f1:.2%}")
