@@ -6,8 +6,8 @@ from pathlib import Path
 from sentiment import analyze_sentiment, load_lexicon
 
 
-def load_reviews():
-    path = Path(__file__).parent / "data" / "nsmc_test.tsv"
+def load_reviews(filename="nsmc_test.tsv"):
+    path = Path(__file__).parent / "data" / filename
     with path.open(encoding="utf-8", newline="") as file:
         # 리뷰 안의 따옴표는 원문 그대로 읽고 탭만 열 구분자로 사용한다.
         return list(csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE))
