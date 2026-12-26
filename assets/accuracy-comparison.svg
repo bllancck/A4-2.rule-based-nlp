@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="448" viewBox="0 0 880 448" role="img" aria-labelledby="title desc">
+  <title id="title">리뷰 수에 따른 규칙 기반 분류와 TF-IDF 분류의 정확도</title>
+  <desc id="desc">리뷰가 10건, 50건, 100건일 때 두 방식의 순위가 달라진다. 500건과 1,000건에서는 TF-IDF의 정확도가 더 높다.</desc>
+  <style>
+    text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #475569 }
+    .heading { font-size: 18px; font-weight: 600; fill: #17263c }
+    .rule { fill: #b84617 }
+    .tfidf { fill: #1557bb }
+    .values text { font-weight: 600; fill: inherit }
+  </style>
+  <rect width="880" height="448" rx="12" fill="#fff"/>
+  <text class="heading" x="26" y="38">리뷰 수별 정확도 (%)</text>
+  <g fill="none" stroke="#dce3ed">
+    <path d="M66 70H846 M66 130H846 M66 190H846 M66 250H846 M66 310H846 M66 370H846"/>
+  </g>
+  <g text-anchor="end">
+    <text x="51" y="76">80</text>
+    <text x="51" y="136">70</text>
+    <text x="51" y="196">60</text>
+    <text x="51" y="256">50</text>
+    <text x="51" y="316">40</text>
+    <text x="51" y="376">30</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="96" y="428">10건</text>
+    <text x="276" y="428">50건</text>
+    <text x="456" y="428">100건</text>
+    <text x="636" y="428">500건</text>
+    <text x="816" y="428">1,000건</text>
+  </g>
+  <g class="rule">
+    <path d="M590 32H632 M96 310L276 202 456 184 636 180.4 816 176.2" fill="none" stroke="#c34e1a" stroke-width="3" stroke-dasharray="9 5"/>
+    <g stroke="#fff" stroke-width="1.5">
+      <rect x="606" y="27" width="10" height="10"/>
+      <rect x="91" y="305" width="10" height="10"/>
+      <rect x="271" y="197" width="10" height="10"/>
+      <rect x="452" y="180" width="8" height="8"/>
+      <rect x="631" y="175.4" width="10" height="10"/>
+      <rect x="811" y="171.2" width="10" height="10"/>
+    </g>
+    <text x="642" y="38">규칙 기반</text>
+    <g class="values" text-anchor="middle">
+      <text x="96" y="293">40.0</text>
+      <text x="276" y="228">58.0</text>
+      <text x="456" y="166">61.0</text>
+      <text x="636" y="209">61.6</text>
+      <text x="816" y="205">62.3</text>
+    </g>
+  </g>
+  <g class="tfidf">
+    <path d="M734 32H776 M96 370L276 178 456 190 636 102.4 816 92.8" fill="none" stroke="#1d65cf" stroke-width="3"/>
+    <g stroke="#fff" stroke-width="1.5">
+      <circle cx="755" cy="32" r="5.5"/>
+      <circle cx="96" cy="370" r="5.5"/>
+      <circle cx="276" cy="178" r="5.5"/>
+      <circle cx="456" cy="190" r="4"/>
+      <circle cx="636" cy="102.4" r="5.5"/>
+      <circle cx="816" cy="92.8" r="5.5"/>
+    </g>
+    <text x="786" y="38">TF-IDF</text>
+    <g class="values" text-anchor="middle">
+      <text x="96" y="396">30.0</text>
+      <text x="276" y="161">62.0</text>
+      <text x="456" y="216">60.0</text>
+      <text x="636" y="86">74.6</text>
+      <text x="816" y="81">76.2</text>
+    </g>
+  </g>
+</svg>
