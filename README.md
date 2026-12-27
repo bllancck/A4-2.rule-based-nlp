@@ -23,19 +23,28 @@
 ## 전체 흐름
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 250
+    nodeSpacing: 24
+    rankSpacing: 38
+    padding: 12
+---
 flowchart TD
-    cases["직접 작성한 예문 60개"] --> regex["정규표현식"]
-    reviews["네이버 영화 리뷰 (NSMC)"] --> lex["감성사전과 부정·강조 규칙"]
+    cases["직접 작성한 예문 60개<br/>extraction_cases.json"] --> regex["정규표현식<br/>extraction.py"]
+    reviews["네이버 영화 리뷰 (NSMC)<br/>nsmc_test.tsv · nsmc_train.tsv"] --> lex["감성사전과 부정·강조 규칙<br/>sentiment.py"]
+    dict["감성어 기본 점수<br/>SentiWord_Dict.txt<br/>movie_words.txt"] --> lex
 
-    regex --> mask["개인정보 마스킹<br/>원문 형식 유지"]
-    regex --> extract["정보 추출 및 정규화<br/>날짜·금액 등 5개 유형"]
-    lex --> sentence["문장 전체 판정<br/>감성 점수 합산"]
-    lex --> aspect["대상별 판정<br/>절마다 대상과 평가 구분"]
+    regex --> mask["개인정보 마스킹<br/>원문 형식 유지<br/>masking.py"]
+    regex --> extract["정보 추출 및 정규화<br/>날짜·금액 등 5개 유형<br/>extraction.py"]
+    lex --> sentence["문장 전체 판정<br/>감성 점수 합산<br/>sentiment.py"]
+    lex --> aspect["대상별 판정<br/>절마다 대상과 평가 구분<br/>aspect_sentiment.py"]
 
-    extract --> precision["정보 추출 평가<br/>정밀도·재현율"]
-    sentence --> rules["규칙 적용 전후 비교<br/>테스트 리뷰 1,000건"]
-    sentence --> compare["TF-IDF 분류기와 비교<br/>학습 파일에서 10~1,000건"]
-    precision --> report["성능 비교 및 실패 원인 분석"]
+    extract --> precision["정보 추출 평가<br/>정밀도·재현율<br/>evaluation.py"]
+    sentence --> rules["규칙 적용 전후 비교<br/>테스트 리뷰 1,000건<br/>sentiment_evaluation.py"]
+    sentence --> compare["TF-IDF 분류기와 비교<br/>학습 파일에서 10~1,000건<br/>sentiment_comparison.py"]
+    precision --> report["성능 비교 및 실패 원인 분석<br/>README.md"]
     rules --> report
     compare --> report
 
