@@ -2,14 +2,52 @@
 
 한국어 문장에서 정규표현식으로 이메일, 전화번호, 날짜, 금액, URL을 추출합니다. 리뷰는 감성 사전과 부정·강조 규칙을 이용해 문장 전체와 대상별로 분석합니다.
 
+아래 문장은 두 기능을 한 번에 보여주려고 만든 예시입니다. 평가 데이터에는 포함되지 않습니다.
+
 > 2024년 3월 15일에 1만원 주고 본 영화. 연기는 좋았지만 스토리는 지루했다.
 
-- **정보 추출** — 날짜 `2024-03-15`, 금액 `10000`
-- **감성 분석** — 리뷰 전체는 긍정(+1), 연기는 긍정(+2), 스토리는 부정(−1)
+이 리뷰에서 날짜는 `2024-03-15`, 금액은 `10000`으로 추출됩니다. 연기(+2)와 스토리(−1)의 평가를 합치면 전체는 긍정(+1)입니다.
+
+## 사용한 문장과 출처
+
+정보 추출용 문장과 정답은 직접 작성했습니다. 감성 분석에는 공개 데이터셋인 [네이버 영화 리뷰 말뭉치(NSMC)](https://github.com/e9t/nsmc)의 리뷰와 긍정·부정 레이블을 사용했습니다.
+
+| 용도 | 출처 | 파일명 | 데이터 규모 |
+| --- | --- | --- | ---: |
+| 정보 추출 평가 | 직접 작성한 예문 | [`extraction_cases.json`](./data/extraction_cases.json) | 60문장 |
+| 부정·강조 규칙 적용 전후 비교 | NSMC 테스트 파일 | [`nsmc_test.tsv`](./data/nsmc_test.tsv) | 첫 1,000건 |
+| 규칙 기반과 TF-IDF 비교 | NSMC 학습 파일 | [`nsmc_train.tsv`](./data/nsmc_train.tsv) | 실험별 10~1,000건 |
+
+감성어의 기본 점수는 [KNU 한국어 감성사전](https://github.com/park1200656/KnuSentiLex)에서 선별한 단어 6,283개와 [직접 추가한 영화 리뷰용 단어 30개](./data/movie_words.txt)에서 가져옵니다.
 
 ## 전체 흐름
 
-![한국어 텍스트에서 정규표현식으로 정보를 추출하고 개인정보를 가립니다. 감성 사전과 규칙으로 문장과 대상별 감성을 분석하고, 추출 성능과 규칙 적용 효과, TF-IDF 비교 결과를 평가합니다.](./assets/flowchart.svg)
+```mermaid
+flowchart TD
+    cases["직접 작성한 예문 60개"] --> regex["정규표현식"]
+    reviews["네이버 영화 리뷰 (NSMC)"] --> lex["감성사전과 부정·강조 규칙"]
+
+    regex --> mask["개인정보 마스킹<br/>원문 형식 유지"]
+    regex --> extract["정보 추출 및 정규화<br/>날짜·금액 등 5개 유형"]
+    lex --> sentence["문장 전체 판정<br/>감성 점수 합산"]
+    lex --> aspect["대상별 판정<br/>절마다 대상과 평가 구분"]
+
+    extract --> precision["정보 추출 평가<br/>정밀도·재현율"]
+    sentence --> rules["규칙 적용 전후 비교<br/>테스트 리뷰 1,000건"]
+    sentence --> compare["TF-IDF 분류기와 비교<br/>학습 파일에서 10~1,000건"]
+    precision --> report["성능 비교 및 실패 원인 분석"]
+    rules --> report
+    compare --> report
+
+    classDef default fill:#F7F8FA,stroke:#AAB5C3,color:#213144
+    classDef core fill:#23354B,stroke:#23354B,color:#FFFFFF
+    classDef eval fill:#EDF4FC,stroke:#819CC0,color:#163F70
+    class regex,lex core
+    class precision,rules,compare eval
+    linkStyle default stroke:#8493A5,stroke-width:1.4px
+```
+
+[정보 추출 평가](#정보-추출) · [부정·강조 규칙의 효과](#부정강조-규칙의-효과) · [리뷰 수에 따른 분류 성능 비교](#리뷰-수에-따른-분류-성능-비교)
 
 ## 프로젝트 구조
 
@@ -327,6 +365,60 @@ print(analyze_sentiment(text, words))                   # (-1.0, '부정')
 
 #### 분류 성능
 
+두 그래프의 가로축은 NSMC 학습 파일에서 뽑은 실험별 전체 리뷰 수입니다.
+
+##### 정확도
+
+<p align="right">
+  <img src="./assets/classifier-legend.svg" width="246" height="64" alt="회색 선은 규칙 기반, 파란 선은 TF-IDF와 로지스틱 회귀">
+</p>
+
+```mermaid
+---
+config:
+  xyChart:
+    height: 260
+    width: 760
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#737984, #1769D3"
+---
+xychart-beta
+    x-axis ["10건", "50건", "100건", "500건", "1,000건"]
+    y-axis "정확도 (%)" 0 --> 100
+    line [40, 58, 61, 61.6, 62.3]
+    line [30, 62, 60, 74.6, 76.2]
+```
+
+10건과 100건에서는 규칙 기반이 앞섰습니다. 500건과 1,000건에서는 TF-IDF의 정확도가 각각 **13.00%p**, **13.90%p** 높았습니다.
+
+##### 긍정 F1
+
+<p align="right">
+  <img src="./assets/classifier-legend.svg" width="246" height="64" alt="회색 선은 규칙 기반, 파란 선은 TF-IDF와 로지스틱 회귀">
+</p>
+
+```mermaid
+---
+config:
+  xyChart:
+    height: 260
+    width: 760
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#737984, #1769D3"
+---
+xychart-beta
+    x-axis ["10건", "50건", "100건", "500건", "1,000건"]
+    y-axis "긍정 F1 (%)" 0 --> 100
+    line [25, 40, 45.07, 46.67, 49.12]
+    line [46.15, 62.75, 64.29, 74.45, 75.56]
+```
+
+다섯 실험 모두 TF-IDF의 긍정 F1이 높았습니다. 1,000건에서는 규칙 기반 49.12%, TF-IDF 75.56%로 **26.44%p** 차이가 났습니다.
+
+##### 실험별 측정값
+
 | 리뷰 수 | 규칙 기반 정확도 | TF-IDF 정확도 | 규칙 기반 긍정 F1 | TF-IDF 긍정 F1 |
 | ---: | ---: | ---: | ---: | ---: |
 | 10 | 40.00% | 30.00% | 25.00% | 46.15% |
@@ -334,8 +426,6 @@ print(analyze_sentiment(text, words))                   # (-1.0, '부정')
 | 100 | 61.00% | 60.00% | 45.07% | 64.29% |
 | 500 | 61.60% | 74.60% | 46.67% | 74.45% |
 | 1,000 | 62.30% | 76.20% | 49.12% | 75.56% |
-
-![리뷰 수별 분류 정확도 비교. 1,000건에서 규칙 기반은 62.3%, TF-IDF는 76.2%](./assets/accuracy-comparison.svg)
 
 #### 규칙 기반과 통계 기반 비교
 

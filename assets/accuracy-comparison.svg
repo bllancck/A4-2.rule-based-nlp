@@ -1,69 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="448" viewBox="0 0 880 448" role="img" aria-labelledby="title desc">
-  <title id="title">리뷰 수에 따른 규칙 기반 분류와 TF-IDF 분류의 정확도</title>
-  <desc id="desc">리뷰가 10건, 50건, 100건일 때 두 방식의 순위가 달라진다. 500건과 1,000건에서는 TF-IDF의 정확도가 더 높다.</desc>
-  <style>
-    text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #475569 }
-    .heading { font-size: 18px; font-weight: 600; fill: #17263c }
-    .rule { fill: #b84617 }
-    .tfidf { fill: #1557bb }
-    .values text { font-weight: 600; fill: inherit }
-  </style>
-  <rect width="880" height="448" rx="12" fill="#fff"/>
-  <text class="heading" x="26" y="38">리뷰 수별 정확도 (%)</text>
-  <g fill="none" stroke="#dce3ed">
-    <path d="M66 70H846 M66 130H846 M66 190H846 M66 250H846 M66 310H846 M66 370H846"/>
-  </g>
-  <g text-anchor="end">
-    <text x="51" y="76">80</text>
-    <text x="51" y="136">70</text>
-    <text x="51" y="196">60</text>
-    <text x="51" y="256">50</text>
-    <text x="51" y="316">40</text>
-    <text x="51" y="376">30</text>
-  </g>
-  <g text-anchor="middle">
-    <text x="96" y="428">10건</text>
-    <text x="276" y="428">50건</text>
-    <text x="456" y="428">100건</text>
-    <text x="636" y="428">500건</text>
-    <text x="816" y="428">1,000건</text>
-  </g>
-  <g class="rule">
-    <path d="M590 32H632 M96 310L276 202 456 184 636 180.4 816 176.2" fill="none" stroke="#c34e1a" stroke-width="3" stroke-dasharray="9 5"/>
-    <g stroke="#fff" stroke-width="1.5">
-      <rect x="606" y="27" width="10" height="10"/>
-      <rect x="91" y="305" width="10" height="10"/>
-      <rect x="271" y="197" width="10" height="10"/>
-      <rect x="452" y="180" width="8" height="8"/>
-      <rect x="631" y="175.4" width="10" height="10"/>
-      <rect x="811" y="171.2" width="10" height="10"/>
-    </g>
-    <text x="642" y="38">규칙 기반</text>
-    <g class="values" text-anchor="middle">
-      <text x="96" y="293">40.0</text>
-      <text x="276" y="228">58.0</text>
-      <text x="456" y="166">61.0</text>
-      <text x="636" y="209">61.6</text>
-      <text x="816" y="205">62.3</text>
-    </g>
-  </g>
-  <g class="tfidf">
-    <path d="M734 32H776 M96 370L276 178 456 190 636 102.4 816 92.8" fill="none" stroke="#1d65cf" stroke-width="3"/>
-    <g stroke="#fff" stroke-width="1.5">
-      <circle cx="755" cy="32" r="5.5"/>
-      <circle cx="96" cy="370" r="5.5"/>
-      <circle cx="276" cy="178" r="5.5"/>
-      <circle cx="456" cy="190" r="4"/>
-      <circle cx="636" cy="102.4" r="5.5"/>
-      <circle cx="816" cy="92.8" r="5.5"/>
-    </g>
-    <text x="786" y="38">TF-IDF</text>
-    <g class="values" text-anchor="middle">
-      <text x="96" y="396">30.0</text>
-      <text x="276" y="161">62.0</text>
-      <text x="456" y="216">60.0</text>
-      <text x="636" y="86">74.6</text>
-      <text x="816" y="81">76.2</text>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="606" viewBox="0 0 920 606" role="img" aria-labelledby="title desc">
+  <title id="title">리뷰 수에 따른 정확도와 긍정 F1 비교</title>
+  <desc id="desc">위쪽 회색 막대는 규칙 기반, 아래쪽 파란색 막대는 TF-IDF와 로지스틱 회귀다. 정확도는 10건과 100건에서 규칙 기반이 높고, 긍정 F1은 모든 표본에서 TF-IDF가 높다.</desc>
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-variant-numeric: tabular-nums }</style>
+  <rect x="0" y="0" width="920" height="652" rx="0" fill="#FFFFFF"/>
+  <text x="28" y="43" font-size="25" fill="#182D46" font-weight="700">리뷰 수에 따른 분류 성능</text>
+  <rect x="486" y="28" width="19" height="14" rx="1" fill="#536375"/>
+  <text x="514" y="42" font-size="18" fill="#182D46" font-weight="700">규칙 기반</text>
+  <rect x="620" y="28" width="19" height="14" rx="1" fill="#225BB0"/>
+  <text x="648" y="42" font-size="18" fill="#182D46" font-weight="700">TF-IDF + 로지스틱 회귀</text>
+  <text x="28" y="79" font-size="18" fill="#435B73">네이버 영화 리뷰  /  긍정·부정 각 50%  /  5겹 교차 검증</text>
+  <rect x="20" y="461" width="880" height="78" rx="0" fill="#F1F5FA"/>
+  <text x="28" y="129" font-size="17" fill="#435B73" font-weight="700">전체 리뷰</text>
+  <text x="133" y="129" font-size="20" fill="#182D46" font-weight="700">정확도 (%)</text>
+  <text x="133.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">0</text>
+  <rect x="133.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <text x="218.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">25</text>
+  <rect x="218.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <text x="303.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">50</text>
+  <rect x="303.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <text x="388.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">75</text>
+  <rect x="388.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <text x="473.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">100</text>
+  <rect x="473.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <text x="536" y="129" font-size="20" fill="#182D46" font-weight="700">긍정 F1 (%)</text>
+  <text x="536.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">0</text>
+  <rect x="536.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <text x="621.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">25</text>
+  <rect x="621.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <text x="706.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">50</text>
+  <rect x="706.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <text x="791.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">75</text>
+  <rect x="791.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <text x="876.0" y="160" font-size="16" fill="#435B73" text-anchor="middle">100</text>
+  <rect x="876.0" y="172" width="1" height="363" rx="0" fill="#DFE5ED"/>
+  <!-- 전체 리뷰 10건 -->
+  <text x="102" y="210" font-size="18" fill="#182D46" font-weight="700" text-anchor="end">10건</text>
+  <rect x="133" y="178" width="136.0" height="22" rx="1" fill="#536375"/>
+  <text x="277.0" y="195" font-size="17" fill="#536375" font-weight="700">40.00</text>
+  <rect x="133" y="206" width="102.0" height="22" rx="1" fill="#225BB0"/>
+  <text x="243.0" y="223" font-size="17" fill="#225BB0" font-weight="700">30.00</text>
+  <rect x="536" y="178" width="85.0" height="22" rx="1" fill="#536375"/>
+  <text x="629.0" y="195" font-size="17" fill="#536375" font-weight="700">25.00</text>
+  <rect x="536" y="206" width="156.91" height="22" rx="1" fill="#225BB0"/>
+  <text x="700.91" y="223" font-size="17" fill="#225BB0" font-weight="700">46.15</text>
+  <!-- 전체 리뷰 50건 -->
+  <text x="102" y="284" font-size="18" fill="#182D46" font-weight="700" text-anchor="end">50건</text>
+  <rect x="133" y="252" width="197.2" height="22" rx="1" fill="#536375"/>
+  <text x="338.2" y="269" font-size="17" fill="#536375" font-weight="700">58.00</text>
+  <rect x="133" y="280" width="210.8" height="22" rx="1" fill="#225BB0"/>
+  <text x="351.8" y="297" font-size="17" fill="#225BB0" font-weight="700">62.00</text>
+  <rect x="536" y="252" width="136.0" height="22" rx="1" fill="#536375"/>
+  <text x="680.0" y="269" font-size="17" fill="#536375" font-weight="700">40.00</text>
+  <rect x="536" y="280" width="213.35" height="22" rx="1" fill="#225BB0"/>
+  <text x="757.35" y="297" font-size="17" fill="#225BB0" font-weight="700">62.75</text>
+  <!-- 전체 리뷰 100건 -->
+  <text x="102" y="358" font-size="18" fill="#182D46" font-weight="700" text-anchor="end">100건</text>
+  <rect x="133" y="326" width="207.4" height="22" rx="1" fill="#536375"/>
+  <text x="348.4" y="343" font-size="17" fill="#536375" font-weight="700">61.00</text>
+  <rect x="133" y="354" width="204.0" height="22" rx="1" fill="#225BB0"/>
+  <text x="345.0" y="371" font-size="17" fill="#225BB0" font-weight="700">60.00</text>
+  <rect x="536" y="326" width="153.238" height="22" rx="1" fill="#536375"/>
+  <text x="697.238" y="343" font-size="17" fill="#536375" font-weight="700">45.07</text>
+  <rect x="536" y="354" width="218.586" height="22" rx="1" fill="#225BB0"/>
+  <text x="762.586" y="371" font-size="17" fill="#225BB0" font-weight="700">64.29</text>
+  <!-- 전체 리뷰 500건 -->
+  <text x="102" y="432" font-size="18" fill="#182D46" font-weight="700" text-anchor="end">500건</text>
+  <rect x="133" y="400" width="209.44" height="22" rx="1" fill="#536375"/>
+  <text x="350.44" y="417" font-size="17" fill="#536375" font-weight="700">61.60</text>
+  <rect x="133" y="428" width="253.64" height="22" rx="1" fill="#225BB0"/>
+  <text x="394.64" y="445" font-size="17" fill="#225BB0" font-weight="700">74.60</text>
+  <rect x="536" y="400" width="158.678" height="22" rx="1" fill="#536375"/>
+  <text x="702.678" y="417" font-size="17" fill="#536375" font-weight="700">46.67</text>
+  <rect x="536" y="428" width="253.13" height="22" rx="1" fill="#225BB0"/>
+  <text x="797.13" y="445" font-size="17" fill="#225BB0" font-weight="700">74.45</text>
+  <!-- 전체 리뷰 1,000건 -->
+  <text x="102" y="506" font-size="18" fill="#182D46" font-weight="700" text-anchor="end">1,000건</text>
+  <rect x="133" y="474" width="211.82" height="22" rx="1" fill="#536375"/>
+  <text x="352.82" y="491" font-size="17" fill="#536375" font-weight="700">62.30</text>
+  <rect x="133" y="502" width="259.08" height="22" rx="1" fill="#225BB0"/>
+  <text x="400.08" y="519" font-size="17" fill="#225BB0" font-weight="700">76.20</text>
+  <rect x="536" y="474" width="167.008" height="22" rx="1" fill="#536375"/>
+  <text x="711.008" y="491" font-size="17" fill="#536375" font-weight="700">49.12</text>
+  <rect x="536" y="502" width="256.904" height="22" rx="1" fill="#225BB0"/>
+  <text x="800.904" y="519" font-size="17" fill="#225BB0" font-weight="700">75.56</text>
+  <text x="28" y="579" font-size="19" fill="#182D46" font-weight="700">1,000건 기준 TF-IDF 성능 차이</text>
+  <text x="370" y="579" font-size="20" fill="#225BB0" font-weight="700">정확도  +13.90%p</text>
+  <text x="637" y="579" font-size="20" fill="#225BB0" font-weight="700">긍정 F1  +26.44%p</text>
 </svg>
